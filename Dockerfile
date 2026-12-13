@@ -10,7 +10,7 @@ COPY docs/privacy.md docs/account-deletion.md /src/docs/
 COPY web/ ./
 RUN npm test && npm run build
 
-FROM rust:1-alpine@sha256:5c7584b1eeb97b488e5124358520a0d1b00925a0a54c53b00d1175b1947430ef AS build
+FROM rust:1-alpine@sha256:2f8c15e04967a212aa08ed42123f793030e0db65b3d5da840b54cc48ef4bd51b AS build
 RUN apk add --no-cache musl-dev ca-certificates
 ARG CARGO_BUILD_JOBS=2
 ENV CARGO_BUILD_JOBS=${CARGO_BUILD_JOBS} CARGO_NET_RETRY=5 CARGO_TERM_COLOR=never
