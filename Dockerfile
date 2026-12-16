@@ -1,7 +1,7 @@
 # Static musl binary with the web app embedded, shipped on scratch. On fastpi build only under the rust-build lock:
 # flock ~/.cache/claude-work/rust-build.lock docker build -t wg-chores-v2:local .
 # `--target test` stops after the web and server test suites.
-FROM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS web
+FROM node:26-alpine@sha256:df75aada7d777a1df91caffb68473c444bd6c9704280d878e6d66b4f638a58d3 AS web
 WORKDIR /src/web
 COPY web/package.json web/package-lock.json ./
 RUN npm ci --no-audit --no-fund
@@ -10,7 +10,7 @@ COPY docs/privacy.md docs/account-deletion.md /src/docs/
 COPY web/ ./
 RUN npm test && npm run build
 
-FROM rust:1-alpine@sha256:2f8c15e04967a212aa08ed42123f793030e0db65b3d5da840b54cc48ef4bd51b AS build
+FROM rust:1-alpine@sha256:b8769b1979dc43609b76fbdedeef1cf9eab05958d18dea18cf8a73e6f50a4ba8 AS build
 RUN apk add --no-cache musl-dev ca-certificates
 ARG CARGO_BUILD_JOBS=2
 ENV CARGO_BUILD_JOBS=${CARGO_BUILD_JOBS} CARGO_NET_RETRY=5 CARGO_TERM_COLOR=never
